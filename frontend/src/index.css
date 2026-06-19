@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Hide number input arrows (spinners) */
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type=number] {
+    -moz-appearance: textfield;
+  }
+
+  body {
+    @apply bg-background text-slate-900 transition-colors duration-300 font-sans;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-slate-200 rounded-2xl shadow-sm hover:shadow-md transition-all;
+  }
+  
+  .input-field {
+    @apply bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all cursor-pointer;
+  }
+
+  .sidebar-item-active {
+    @apply bg-indigo-50 text-indigo-600 font-semibold;
+  }
+
+  .sidebar-item-inactive {
+    @apply text-slate-500 hover:bg-slate-50 hover:text-slate-900;
+  }
+
+  .badge-success {
+    @apply bg-emerald-50 text-emerald-600 px-2.5 py-0.5 rounded-full text-xs font-bold border border-emerald-100;
+  }
+
+  .badge-warning {
+    @apply bg-amber-50 text-amber-600 px-2.5 py-0.5 rounded-full text-xs font-bold border border-amber-100;
+  }
+}
+
+.section-title {
+  @apply text-2xl font-bold text-slate-900;
+}
+
+.section-subtitle {
+  @apply text-sm text-slate-500 mt-1;
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
